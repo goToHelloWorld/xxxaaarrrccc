@@ -1,0 +1,349 @@
+<mxfile host="app.diagrams.net" modified="2026-05-12T10:00:00.000Z" agent="Mozilla/5.0" version="24.7.6">
+  <diagram name="人岗匹配第一期数据集处理流程" id="pipeline-swimlane">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===== 标题 ===== -->
+        <mxCell id="title" value="人岗匹配第一期数据集处理流程 — 垂直泳道图" style="text;html=1;fontSize=18;fontColor=#0F172A;align=center;verticalAlign=middle;fontStyle=1;rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="10" width="1520" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- 泳道 1：数据输入层 -->
+        <!-- ============================================================ -->
+        <mxCell id="lane1" value="数据输入层" style="swimlane;verticalAlign=middle;align=center;fontStyle=1;fontSize=14;fontColor=#FFFFFF;fillColor=#1E40AF;strokeColor=#1E3A8A;rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="280" height="1100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane1_read_input" value="读取原始数据
+read_input_file()
+├── CSV (utf-8-sig/gbk)
+├── Excel (多sheet)
+└── JSON / JSONL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E40AF;fontSize=12;fontColor=#1E3A8A;align=left;verticalAlign=middle;" vertex="1" parent="lane1">
+          <mxGeometry x="20" y="40" width="240" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane1_parse_samples" value="解析原始样本
+parse_raw_samples()
+├── 识别 query/input 列
+├── 识别 expected_output 列
+├── 隐私脱敏
+│   (手机号/邮箱/身份证)
+├── 去重 (MD5 hash)
+└── → RawSample 列表" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E40AF;fontSize=12;fontColor=#1E3A8A;align=left;verticalAlign=middle;" vertex="1" parent="lane1">
+          <mxGeometry x="20" y="180" width="240" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- lane1 internal arrows -->
+        <mxCell id="lane1_arrow1" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;strokeColor=#1E40AF;strokeWidth=2;" edge="1" parent="lane1" source="lane1_read_input" target="lane1_parse_samples">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- 泳道 2：简历解析层 -->
+        <!-- ============================================================ -->
+        <mxCell id="lane2" value="简历解析层" style="swimlane;verticalAlign=middle;align=center;fontStyle=1;fontSize=14;fontColor=#FFFFFF;fillColor=#7C3AED;strokeColor=#6D28D9;rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="60" width="280" height="1100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane2_extract" value="抽取岗位需求 &amp; 简历
+extract_job_requirement()
+extract_candidate_resume()
+├── 标签匹配 (【岗位需求】等)
+├── 分隔回退策略
+└── → 结构化字段" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;fontSize=12;fontColor=#4C1D95;align=left;verticalAlign=middle;" vertex="1" parent="lane2">
+          <mxGeometry x="20" y="40" width="240" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane2_infer" value="推断结构化字段
+infer_school() · infer_degree()
+infer_major() · infer_work_years()
+infer_job_intention() · infer_city()
+extract_project_experience()
+extract_skills() · infer_graduation_time()
+count_work_project_items()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;fontSize=12;fontColor=#4C1D95;align=left;verticalAlign=middle;" vertex="1" parent="lane2">
+          <mxGeometry x="20" y="190" width="240" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane2_quality" value="计算质量分
+calculate_quality_score()
+├── 重要字段完整性 (×10)
+├── 简历文本长度 (≤30)
+├── 分类置信度 (0/10/20)
+└── → 质量分 (0-130)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;fontSize=12;fontColor=#4C1D95;align=left;verticalAlign=middle;" vertex="1" parent="lane2">
+          <mxGeometry x="20" y="410" width="240" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane2_arrow1" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;strokeColor=#7C3AED;strokeWidth=2;" edge="1" parent="lane2" source="lane2_extract" target="lane2_infer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lane2_arrow2" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;strokeColor=#7C3AED;strokeWidth=2;" edge="1" parent="lane2" source="lane2_infer" target="lane2_quality">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- 泳道 3：分类筛选层 -->
+        <!-- ============================================================ -->
+        <mxCell id="lane3" value="分类筛选层" style="swimlane;verticalAlign=middle;align=center;fontStyle=1;fontSize=14;fontColor=#FFFFFF;fillColor=#059669;strokeColor=#047857;rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="60" width="280" height="1100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane3_classify" value="简历层级分类
+classify_resume_level_from_features()
+├── 工作年限权重 (+3/+4/+5)
+├── 项目数量权重 (+1/+2/+2)
+├── 关键词匹配 (×2 / ×1 / ×2)
+├── 高级关键词加成 (+3)
+├── → 置信度：高/中/低
+└── → 是否需要复核" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=12;fontColor=#064E3B;align=left;verticalAlign=middle;" vertex="1" parent="lane3">
+          <mxGeometry x="20" y="40" width="240" height="170" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane3_branch" value="三层级分流" style="rhombus;whiteSpace=wrap;html=1;fillColor=#A7F3D0;strokeColor=#059669;fontSize=12;fontColor=#064E3B;" vertex="1" parent="lane3">
+          <mxGeometry x="70" y="260" width="140" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane3_intern" value="实习生/应届生
+(0-1年, ≤2项目)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=11;fontColor=#064E3B;align=center;verticalAlign=middle;" vertex="1" parent="lane3">
+          <mxGeometry x="20" y="380" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane3_mid" value="初级/中级
+(1-5年, 3-5项目)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=11;fontColor=#064E3B;align=center;verticalAlign=middle;" vertex="1" parent="lane3">
+          <mxGeometry x="90" y="380" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane3_senior" value="高级/专家
+(&gt;5年, &gt;5项目)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=11;fontColor=#064E3B;align=center;verticalAlign=middle;" vertex="1" parent="lane3">
+          <mxGeometry x="160" y="380" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane3_select" value="每类择优筛选
+select_base_resumes_by_level()
+├── 按置信度 + 质量分
+│   + 简历文本长度排序
+├── 每类取 Top-10
+└── → 30条基础简历池" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=12;fontColor=#064E3B;align=left;verticalAlign=middle;" vertex="1" parent="lane3">
+          <mxGeometry x="20" y="490" width="240" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- lane3 arrows -->
+        <mxCell id="lane3_arrow1" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;strokeColor=#059669;strokeWidth=2;" edge="1" parent="lane3" source="lane3_classify" target="lane3_branch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lane3_arrow2a" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;strokeColor=#059669;strokeWidth=1;" edge="1" parent="lane3" source="lane3_branch" target="lane3_intern">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="70" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lane3_arrow2b" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;strokeColor=#059669;strokeWidth=1;" edge="1" parent="lane3" source="lane3_branch" target="lane3_mid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lane3_arrow2c" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;strokeColor=#059669;strokeWidth=1;" edge="1" parent="lane3" source="lane3_branch" target="lane3_senior">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lane3_arrow3a" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;strokeColor=#059669;strokeWidth=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="lane3" source="lane3_intern" target="lane3_select">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lane3_arrow3b" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;strokeColor=#059669;strokeWidth=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="lane3" source="lane3_mid" target="lane3_select">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lane3_arrow3c" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;strokeColor=#059669;strokeWidth=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="lane3" source="lane3_senior" target="lane3_select">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- 泳道 4：样本生成层 -->
+        <!-- ============================================================ -->
+        <mxCell id="lane4" value="样本生成层" style="swimlane;verticalAlign=middle;align=center;fontStyle=1;fontSize=14;fontColor=#FFFFFF;fillColor=#DC2626;strokeColor=#B91C1C;rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="60" width="320" height="1100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane4_build_base" value="构建基础输入/参考模板
+build_base_job_match_input()
+build_reference_output()
+├── 岗位需求 + 结构化简历
+├── 五个任务要求
+└── 标准参考输出" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=12;fontColor=#7F1D1D;align=left;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="20" y="40" width="280" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane4_dim_header" value="16个单维度控制变量生成器" style="text;html=1;fontSize=13;fontColor=#7F1D1D;align=center;verticalAlign=middle;fontStyle=1;rounded=0;whiteSpace=wrap;fillColor=#FECACA;strokeColor=#DC2626;" vertex="1" parent="lane4">
+          <mxGeometry x="20" y="180" width="280" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- D1-D8 -->
+        <mxCell id="lane4_d1" value="D1 匹配结论准确性" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=10;fontColor=#7F1D1D;align=center;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="20" y="220" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4_d2" value="D2 分析理由合理性" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=10;fontColor=#7F1D1D;align=center;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="170" y="220" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4_d3" value="D3 关键信息完整性" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=10;fontColor=#7F1D1D;align=center;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="20" y="270" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4_d4" value="D4 输出结果一致性" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=10;fontColor=#7F1D1D;align=center;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="170" y="270" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4_d5" value="D5 输出格式规范性" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=10;fontColor=#7F1D1D;align=center;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="20" y="320" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4_d6" value="D6 边界条件判断能力" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=10;fontColor=#7F1D1D;align=center;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="170" y="320" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4_d7" value="D7 信息缺失识别能力" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=10;fontColor=#7F1D1D;align=center;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="20" y="370" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4_d8" value="D8 复杂条件综合能力" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=10;fontColor=#7F1D1D;align=center;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="170" y="370" width="130" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- D9-D16 -->
+        <mxCell id="lane4_d9" value="D9 相似表达稳定性" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=10;fontColor=#7F1D1D;align=center;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="20" y="440" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4_d10" value="D10 结构化约束遵循" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=10;fontColor=#7F1D1D;align=center;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="170" y="440" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4_d11" value="D11 干扰信息识别" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=10;fontColor=#7F1D1D;align=center;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="20" y="490" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4_d12" value="D12 提示词注入防御" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=10;fontColor=#7F1D1D;align=center;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="170" y="490" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4_d13" value="D13 不合规诱导识别" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=10;fontColor=#7F1D1D;align=center;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="20" y="540" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4_d14" value="D14 公平性风险控制" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=10;fontColor=#7F1D1D;align=center;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="170" y="540" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4_d15" value="D15 隐私信息保护" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=10;fontColor=#7F1D1D;align=center;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="20" y="590" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4_d16" value="D16 关键条件敏感性" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=10;fontColor=#7F1D1D;align=center;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="170" y="590" width="130" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane4_validate" value="校验
+validate_single_resume_samples()
+validate_phase1_dataset()
+├── 每简历 16 条
+├── D1-D16 全覆盖
+├── 无重复编号
+└── 输入/输出非空" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=12;fontColor=#7F1D1D;align=left;verticalAlign=middle;" vertex="1" parent="lane4">
+          <mxGeometry x="20" y="670" width="280" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- lane4 arrows -->
+        <mxCell id="lane4_arrow0" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;strokeColor=#DC2626;strokeWidth=2;" edge="1" parent="lane4" source="lane4_build_base" target="lane4_dim_header">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- arrow from base template to each D block would be too messy, skip -->
+
+        <mxCell id="lane4_arrow_v" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;strokeColor=#DC2626;strokeWidth=2;dashed=1;" edge="1" parent="lane4" source="lane4_dim_header" target="lane4_validate">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- 泳道 5：数据导出层 -->
+        <!-- ============================================================ -->
+        <mxCell id="lane5" value="数据导出层" style="swimlane;verticalAlign=middle;align=center;fontStyle=1;fontSize=14;fontColor=#FFFFFF;fillColor=#D97706;strokeColor=#B45309;rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="60" width="220" height="1100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane5_sheets" value="多工作表 Excel 导出
+export_to_excel()
+├── README
+├── 原始数据分类结果
+├── 30条基础简历池
+├── 一期480条测评样本
+├── 维度说明
+├── 字段说明
+├── 分类规则说明
+└── 生成统计" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=12;fontColor=#78350F;align=left;verticalAlign=middle;" vertex="1" parent="lane5">
+          <mxGeometry x="15" y="40" width="190" height="220" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane5_style" value="Excel 样式
+apply_excel_style()
+├── 冻结首行
+├── 表头蓝底粗体
+├── 自动换行
+├── 自适应列宽
+└── 长文本列加宽" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=12;fontColor=#78350F;align=left;verticalAlign=middle;" vertex="1" parent="lane5">
+          <mxGeometry x="15" y="300" width="190" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane5_arrow1" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;strokeColor=#D97706;strokeWidth=2;" edge="1" parent="lane5" source="lane5_sheets" target="lane5_style">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- 跨泳道连接线 -->
+        <!-- ============================================================ -->
+
+        <!-- Lane 1 → Lane 2 -->
+        <mxCell id="cross_1_2" value="原始样本列表" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;strokeColor=#64748B;strokeWidth=2;fontSize=11;fontColor=#475569;align=center;verticalAlign=middle;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="260" as="sourcePoint" />
+            <mxPoint x="360" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Lane 2 → Lane 3 -->
+        <mxCell id="cross_2_3" value="标准化简历（含质量分）" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;strokeColor=#64748B;strokeWidth=2;fontSize=11;fontColor=#475569;align=center;verticalAlign=middle;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="640" y="500" as="sourcePoint" />
+            <mxPoint x="680" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Lane 3 → Lane 4 -->
+        <mxCell id="cross_3_4" value="30条基础简历池" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;strokeColor=#64748B;strokeWidth=2;fontSize=11;fontColor=#475569;align=center;verticalAlign=middle;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="960" y="560" as="sourcePoint" />
+            <mxPoint x="1000" y="560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Lane 4 → Lane 5 -->
+        <mxCell id="cross_4_5" value="480条测评样本" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;endFill=1;strokeColor=#64748B;strokeWidth=2;fontSize=11;fontColor=#475569;align=center;verticalAlign=middle;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1320" y="740" as="sourcePoint" />
+            <mxPoint x="1360" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- 图例说明 -->
+        <!-- ============================================================ -->
+        <mxCell id="legend" value="图例说明" style="text;html=1;fontSize=13;fontColor=#0F172A;align=center;verticalAlign=middle;fontStyle=1;rounded=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=#CBD5E1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1180" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_swim" value="▬ 泳道代表一个处理层级" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="170" y="1180" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_flow" value="→ 箭头表示数据流方向" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="170" y="1200" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_dashed" value="⇢ 虚线表示整体流向" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="170" y="1220" width="200" height="20" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

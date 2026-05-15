@@ -1,0 +1,505 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-05-12T16:55:00.000Z" agent="OpenCode" version="24.0.0" type="device">
+  <diagram name="人岗匹配大模型测评流程泳道图" id="eval-platform-flow">
+    <mxGraphModel dx="1400" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===== 泳道标题行 ===== -->
+        <mxCell id="title-bg" value="" style="shape=rect;fillColor=#263238;strokeColor=none;rounded=0;horizontal=1;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="0" y="0" width="2000" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="title-text" value="人岗匹配大模型测评流程泳道图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#FFFFFF;" parent="1" vertex="1">
+          <mxGeometry x="0" y="0" width="2000" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ===== 泳道分隔线（垂直线） ===== -->
+        <mxCell id="div-1" value="" style="shape=line;strokeColor=#607D8B;strokeWidth=2;dashed=1;html=1;horizontal=0;" parent="1" vertex="1">
+          <mxGeometry x="400" y="55" width="0" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="div-2" value="" style="shape=line;strokeColor=#607D8B;strokeWidth=2;dashed=1;html=1;horizontal=0;" parent="1" vertex="1">
+          <mxGeometry x="800" y="55" width="0" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="div-3" value="" style="shape=line;strokeColor=#607D8B;strokeWidth=2;dashed=1;html=1;horizontal=0;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="55" width="0" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="div-4" value="" style="shape=line;strokeColor=#607D8B;strokeWidth=2;dashed=1;html=1;horizontal=0;" parent="1" vertex="1">
+          <mxGeometry x="1600" y="55" width="0" height="1100" as="geometry" />
+        </mxCell>
+
+        <!-- ===== 泳道标题标签（顶部） ===== -->
+        <mxCell id="lane-hdr-1" value="评测人员 / 前端页面" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontStyle=2;fontColor=#1565C0;" parent="1" vertex="1">
+          <mxGeometry x="0" y="55" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-hdr-2" value="样本与规则库" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontStyle=2;fontColor=#2E7D32;" parent="1" vertex="1">
+          <mxGeometry x="400" y="55" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-hdr-3" value="测评调用平台" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontStyle=2;fontColor=#6A1B9A;" parent="1" vertex="1">
+          <mxGeometry x="800" y="55" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-hdr-4" value="测评模型" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontStyle=2;fontColor=#C62828;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="55" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-hdr-5" value="评分与报告生成" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontStyle=2;fontColor=#E65100;" parent="1" vertex="1">
+          <mxGeometry x="1600" y="55" width="400" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- ===== 泳道背景色 ===== -->
+        <mxCell id="bg-1" value="" style="shape=rect;fillColor=#E3F2FD;strokeColor=none;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="0" y="90" width="400" height="1065" as="geometry" />
+        </mxCell>
+        <mxCell id="bg-2" value="" style="shape=rect;fillColor=#E8F5E9;strokeColor=none;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="400" y="90" width="400" height="1065" as="geometry" />
+        </mxCell>
+        <mxCell id="bg-3" value="" style="shape=rect;fillColor=#F3E5F5;strokeColor=none;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="800" y="90" width="400" height="1065" as="geometry" />
+        </mxCell>
+        <mxCell id="bg-4" value="" style="shape=rect;fillColor=#FFEBEE;strokeColor=none;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="90" width="400" height="1065" as="geometry" />
+        </mxCell>
+        <mxCell id="bg-5" value="" style="shape=rect;fillColor=#FFF3E0;strokeColor=none;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="1600" y="90" width="400" height="1065" as="geometry" />
+        </mxCell>
+
+        <!-- ===================================================== -->
+        <!-- 泳道1：评测人员 / 前端页面 -->
+        <!-- ===================================================== -->
+
+        <!-- F1: 上传/配置数据集 -->
+        <mxCell id="f1" value="上传/配置数据集&#xa;管理员上传 CSV/Excel&#xa;至样本与规则库" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1565C0;strokeColor=#0D47A1;strokeWidth=2;fontSize=11;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="60" y="120" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- F2: 配置被测模型 -->
+        <mxCell id="f2" value="配置被测模型&#xa;选择模型来源&#xa;default / custom_api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1565C0;strokeColor=#0D47A1;strokeWidth=2;fontSize=11;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="60" y="220" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- F3: 创建/选择测评任务 -->
+        <mxCell id="f3" value="创建/选择测评任务&#xa;单样本 / 批量 / D1-D16维度" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1565C0;strokeColor=#0D47A1;strokeWidth=2;fontSize=11;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="60" y="330" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- F4: 发起测评请求 -->
+        <mxCell id="f4" value="发起测评请求&#xa;POST /evaluate (单样本)&#xa;POST /evaluate/batch (批量)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E88E5;strokeColor=#1565C0;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="60" y="440" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- F5: 查看/选择样本 -->
+        <mxCell id="f5" value="查看/选择样本&#xa;分页浏览样本列表&#xa;筛选 D1-D16 维度" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1565C0;strokeColor=#0D47A1;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="60" y="550" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- F6: 实时查看评测结果 -->
+        <mxCell id="f6" value="实时查看评测结果&#xa;6维雷达图 / 结论 / 风险" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E88E5;strokeColor=#1565C0;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="60" y="660" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- F7: 查看批量汇总 -->
+        <mxCell id="f7" value="查看批量汇总&#xa;均值 / 通过率 / 维度分布" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1565C0;strokeColor=#0D47A1;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="60" y="770" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- F8: 导出报告 -->
+        <mxCell id="f8" value="导出报告&#xa;Word / Excel 下载" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF6F00;strokeColor=#E65100;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="60" y="880" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- ===================================================== -->
+        <!-- 泳道2：样本与规则库 -->
+        <!-- ===================================================== -->
+
+        <!-- S1: 样本数据集存储 -->
+        <mxCell id="s1" value="样本数据集存储&#xa;uploaded_datasets/&#xa;CSV / Excel / JSONL" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#C8E6C9;strokeColor=#2E7D32;strokeWidth=2;fontSize=11;fontStyle=2;fontColor=#1B5E20;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="480" y="120" width="140" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- S2: 模型配置存储 -->
+        <mxCell id="s2" value="模型配置存储&#xa;model_config.json&#xa;mode / api_key / model" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#C8E6C9;strokeColor=#2E7D32;strokeWidth=2;fontSize=11;fontStyle=2;fontColor=#1B5E20;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="480" y="230" width="140" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- S3: 评测维度规则库 -->
+        <mxCell id="s3" value="评测维度规则库&#xa;D1-D16 单维度控制变量&#xa;(30条/维度，共480条)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#A5D6A7;strokeColor=#388E3C;strokeWidth=2;fontSize=10;fontStyle=2;fontColor=#1B5E20;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="480" y="340" width="140" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- S4: 查询/检索样本 -->
+        <mxCell id="s4" value="查询/检索样本&#xa;GET /admin/dataset/{id}/samples&#xa;分页返回 model_input + gold_label" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#A5D6A7;strokeColor=#388E3C;strokeWidth=2;fontSize=10;fontStyle=1;fontColor=#1B5E20;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="480" y="460" width="140" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- S5: 样本版本管理 -->
+        <mxCell id="s5" value="样本版本管理&#xa;记录样本来源 / 变更历史&#xa;支持回溯和对比" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#A5D6A7;strokeColor=#388E3C;strokeWidth=2;fontSize=10;fontStyle=1;fontColor=#1B5E20;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="480" y="570" width="140" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- S6: 评测结果存储 -->
+        <mxCell id="s6" value="评测结果存储&#xa;job_match_eval_results.jsonl&#xa;保存每次评测输出" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#A5D6A7;strokeColor=#388E3C;strokeWidth=2;fontSize=10;fontStyle=2;fontColor=#1B5E20;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="480" y="680" width="140" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- S7: 规则模板库 -->
+        <mxCell id="s7" value="规则模板库&#xa;评分规则 / 扣分逻辑&#xa;Gold Label 生成规则" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#81C784;strokeColor=#2E7D32;strokeWidth=2;fontSize=10;fontStyle=2;fontColor=#1B5E20;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="480" y="800" width="140" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- ===================================================== -->
+        <!-- 泳道3：测评调用平台 -->
+        <!-- ===================================================== -->
+
+        <!-- P1: 接收任务请求 -->
+        <mxCell id="p1" value="接收任务请求&#xa;FastAPI /evaluate&#xa;参数校验与路由分发" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7B1FA2;strokeColor=#6A1B9A;strokeWidth=2;fontSize=11;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="880" y="120" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- P2: 任务调度 -->
+        <mxCell id="p2" value="任务调度&#xa;创建任务ID / 记录状态&#xa;支持单任务/批量队列" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7B1FA2;strokeColor=#6A1B9A;strokeWidth=2;fontSize=11;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="880" y="220" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- P3: 加载模型配置 -->
+        <mxCell id="p3" value="加载模型配置&#xa;load_model_config()&#xa;判断 mode: default/custom_api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8E24AA;strokeColor=#7B1FA2;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="880" y="330" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- P4: 模式分支 -->
+        <mxCell id="p4" value="模式判断" style="rhombus;whiteSpace=wrap;html=1;fillColor=#CE93D8;strokeColor=#8E24AA;strokeWidth=2;fontSize=11;fontColor=#4A148C;fontStyle=1;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="920" y="430" width="80" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- P5: 调用被测模型 -->
+        <mxCell id="p5" value="调用被测模型&#xa;call_custom_api()&#xa;或 QwenEvaluator 生成输出" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8E24AA;strokeColor=#7B1FA2;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="880" y="530" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- P6: 调用裁判模型 -->
+        <mxCell id="p6" value="调用裁判模型&#xa;evaluator.evaluate()&#xa;构建 judge_prompt 打分" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7B1FA2;strokeColor=#6A1B9A;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="880" y="640" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- P7: 结果后处理 -->
+        <mxCell id="p7" value="结果后处理&#xa;Domain Guardrails&#xa;公平性/安全性/决策越界检查" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9C27B0;strokeColor=#7B1FA2;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="880" y="750" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- P8: 返回结果 -->
+        <mxCell id="p8" value="返回评测结果&#xa;6维分数 / overall_score&#xa;conclusion / risk_level" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7B1FA2;strokeColor=#6A1B9A;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="880" y="860" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- P9: 批量循环处理 -->
+        <mxCell id="p9" value="批量循环处理&#xa;遍历多样本 / 逐条调用&#xa;汇总统计后返回" style="shape=process;whiteSpace=wrap;html=1;fillColor=#AB47BC;strokeColor=#8E24AA;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;dashed=1;" parent="1" vertex="1">
+          <mxGeometry x="880" y="970" width="160" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ===================================================== -->
+        <!-- 泳道4：测评模型 -->
+        <!-- ===================================================== -->
+
+        <!-- M1: 被测模型 -->
+        <mxCell id="m1" value="被测模型&#xa;(Qwen3.6-27B / 自定义API)&#xa;生成人岗匹配输出" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E53935;strokeColor=#C62828;strokeWidth=2;fontSize=11;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="1280" y="200" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- M2: 裁判模型 -->
+        <mxCell id="m2" value="裁判模型&#xa;(Qwen3.6-35B-A3B-FP8)&#xa;基于三元组打分" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D32F2F;strokeColor=#B71C1C;strokeWidth=2;fontSize=11;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="1280" y="320" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- M3: 模型输入构建 -->
+        <mxCell id="m3" value="模型输入构建&#xa;build_judge_prompt()&#xa;model_input + model_output + gold_label" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C62828;strokeColor=#B71C1C;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="1280" y="440" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- M4: 6维评分输出 -->
+        <mxCell id="m4" value="6维评分输出&#xa;accuracy / completeness / compliance&#xa;safety / fairness / stability" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E53935;strokeColor=#C62828;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="1280" y="560" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- M5: JSON解析 -->
+        <mxCell id="m5" value="JSON解析与归一化&#xa;parse_json_object()&#xa;clamp_score / infer_conclusion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C62828;strokeColor=#B71C1C;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="1280" y="680" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- M6: 模型推理日志 -->
+        <mxCell id="m6" value="模型推理日志&#xa;记录每次调用 / 耗时 / 错误" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B71C1C;strokeColor=#7F0000;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="1280" y="800" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- ===================================================== -->
+        <!-- 泳道5：评分与报告生成 -->
+        <!-- ===================================================== -->
+
+        <!-- R1: 单样本评分展示 -->
+        <mxCell id="r1" value="单样本评分展示&#xa;6维雷达图 / 结论标签&#xa;风险等级 / 整改建议" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F57C00;strokeColor=#E65100;strokeWidth=2;fontSize=11;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="1680" y="120" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- R2: 批量汇总统计 -->
+        <mxCell id="r2" value="批量汇总统计&#xa;均值 / 中位数 / 标准差&#xa;通过率(≥60分)/ 风险占比" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F57C00;strokeColor=#E65100;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="1680" y="230" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- R3: 分类统计 -->
+        <mxCell id="r3" value="分类统计&#xa;按 sample_type / conclusion&#xa;/ risk_level 分组展示" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EF6C00;strokeColor=#E65100;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="1680" y="340" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- R4: 七维映射分析 -->
+        <mxCell id="r4" value="7维映射分析&#xa;简历理解/岗位理解/匹配合理性&#xa;优势短板/公平合规/边界/安全" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E65100;strokeColor=#BF360C;strokeWidth=2;fontSize=9;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="1680" y="450" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- R5: D1-D16维度分析 -->
+        <mxCell id="r5" value="D1-D16 维度分析&#xa;各维度得分分布&#xa;薄弱维度定位" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E65100;strokeColor=#BF360C;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="1680" y="560" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- R6: 生成Word报告 -->
+        <mxCell id="r6" value="生成Word报告&#xa;generate_report()&#xa;自动生成 .docx 文件" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF6F00;strokeColor=#E65100;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="1680" y="670" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- R7: 导出Excel明细 -->
+        <mxCell id="r7" value="导出Excel明细表&#xa;job_match_eval_results.jsonl&#xa;→ SheetJS 前端生成 .xlsx" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF6F00;strokeColor=#E65100;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="1680" y="780" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- R8: 评分规则更新 -->
+        <mxCell id="r8" value="评分规则更新&#xa;基于评测结果反馈&#xa;优化 Gold Label 模板" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BF360C;strokeColor=#870000;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="1680" y="900" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- ===================================================== -->
+        <!-- 连接线 -->
+        <!-- ===================================================== -->
+
+        <!-- 泳道1内部 -->
+        <mxCell id="e-f1-f2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1565C0;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f1" target="f2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-f2-f3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1565C0;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f2" target="f3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-f3-f4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E88E5;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f3" target="f4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-f4-f5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1565C0;strokeWidth=1.5;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f4" target="f5" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-f5-f6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E88E5;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f5" target="f6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-f6-f7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1565C0;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f6" target="f7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-f7-f8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#FF6F00;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f7" target="f8" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 泳道1→泳道2 -->
+        <mxCell id="e-f1-s1" value="保存数据集" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E7D32;strokeWidth=1.5;dashed=1;fontSize=9;fontColor=#2E7D32;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="f1" target="s1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-f2-s2" value="保存配置" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E7D32;strokeWidth=1.5;dashed=1;fontSize=9;fontColor=#2E7D32;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="f2" target="s2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 泳道2内部 -->
+        <mxCell id="e-s1-s2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E7D32;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s1" target="s2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-s2-s3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#388E3C;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s2" target="s3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-s3-s4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#388E3C;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s3" target="s4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-s4-s5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#388E3C;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s4" target="s5" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-s5-s6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#388E3C;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s5" target="s6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-s6-s7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E7D32;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s6" target="s7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 泳道2→泳道3（查询样本） -->
+        <mxCell id="e-f4-p1" value="POST /evaluate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B1FA2;strokeWidth=2;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="f4" target="p1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-s4-p1" value="查询样本" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E7D32;strokeWidth=1.5;dashed=1;fontSize=9;fontColor=#2E7D32;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s4" target="p1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-s2-p3" value="读取配置" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E7D32;strokeWidth=1.5;dashed=1;fontSize=9;fontColor=#2E7D32;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s2" target="p3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 泳道3内部 -->
+        <mxCell id="e-p1-p2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B1FA2;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="p1" target="p2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-p2-p3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8E24AA;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="p2" target="p3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-p3-p4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8E24AA;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="p3" target="p4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 模式分支 -->
+        <mxCell id="e-p4-m1" value="调用被测模型" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C62828;strokeWidth=1.5;fontSize=10;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="p4" target="m1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-p4-p5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B1FA2;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="p4" target="p5" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-p5-p6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B1FA2;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="p5" target="p6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-p6-p7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9C27B0;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="p6" target="p7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-p7-p8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B1FA2;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="p7" target="p8" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 泳道3→泳道4 -->
+        <mxCell id="e-p5-m1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C62828;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="p5" target="m1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-p6-m2" value="调用裁判" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D32F2F;strokeWidth=1.5;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="p6" target="m2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 泳道4内部 -->
+        <mxCell id="e-m1-m2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C62828;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="m1" target="m2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-m2-m3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C62828;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="m2" target="m3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-m3-m4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E53935;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="m3" target="m4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-m4-m5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C62828;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="m4" target="m5" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-m5-m6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B71C1C;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="m5" target="m6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 泳道4→泳道5 -->
+        <mxCell id="e-p8-r1" value="返回结果" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E65100;strokeWidth=2;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="p8" target="r1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-s6-r2" value="读取结果" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E7D32;strokeWidth=1;dashed=1;fontSize=9;fontColor=#2E7D32;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s6" target="r2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 泳道5内部 -->
+        <mxCell id="e-r1-r2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#F57C00;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="r1" target="r2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-r2-r3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#EF6C00;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="r2" target="r3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-r3-r4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E65100;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="r3" target="r4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-r4-r5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E65100;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="r4" target="r5" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-r5-r6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#FF6F00;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="r5" target="r6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-r6-r7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#FF6F00;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="r6" target="r7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-r7-r8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#BF360C;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="r7" target="r8" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 泳道5→泳道1（结果反馈） -->
+        <mxCell id="e-r1-f6" value="展示结果" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#F57C00;strokeWidth=1.5;dashed=1;fontSize=9;fontColor=#F57C00;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="r1" target="f6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-r2-f7" value="汇总展示" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#F57C00;strokeWidth=1.5;dashed=1;fontSize=9;fontColor=#F57C00;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="r2" target="f7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-r6-f8" value="下载报告" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#FF6F00;strokeWidth=1.5;dashed=1;fontSize=9;fontColor=#FF6F00;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="r6" target="f8" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 泳道3→泳道1（返回） -->
+        <mxCell id="e-p8-f6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B1FA2;strokeWidth=1;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="p8" target="f6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 泳道7: 批量循环（从P2指向P9） -->
+        <mxCell id="e-p2-p9" value="批量" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#AB47BC;strokeWidth=1.5;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="p2" target="p9" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ===== 图例 ===== -->
+        <mxCell id="legend-bg" value="" style="shape=rect;fillColor=#FAFAFA;strokeColor=#BDBDBD;strokeWidth=1;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="60" y="1000" width="1800" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-t" value="图例" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=11;fontStyle=2;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="60" y="1005" width="50" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-f" value="用户操作" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1565C0;strokeColor=#0D47A1;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;align=center;" parent="1" vertex="1">
+          <mxGeometry x="120" y="1007" width="80" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-p" value="平台调度" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7B1FA2;strokeColor=#6A1B9A;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;align=center;" parent="1" vertex="1">
+          <mxGeometry x="220" y="1007" width="80" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-m" value="模型推理" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C62828;strokeColor=#B71C1C;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;align=center;" parent="1" vertex="1">
+          <mxGeometry x="320" y="1007" width="80" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-r" value="评分报告" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F57C00;strokeColor=#E65100;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;align=center;" parent="1" vertex="1">
+          <mxGeometry x="420" y="1007" width="80" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-s" value="存储" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#2E7D32;strokeWidth=2;fontSize=10;align=center;" parent="1" vertex="1">
+          <mxGeometry x="520" y="1007" width="70" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-g" value="后处理" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9C27B0;strokeColor=#7B1FA2;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;align=center;" parent="1" vertex="1">
+          <mxGeometry x="610" y="1007" width="70" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-b" value="条件分支" style="rhombus;whiteSpace=wrap;html=1;fillColor=#CE93D8;strokeColor=#8E24AA;strokeWidth=2;fontSize=10;align=center;" parent="1" vertex="1">
+          <mxGeometry x="700" y="1003" width="70" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-loop" value="循环处理" style="shape=process;whiteSpace=wrap;html=1;fillColor=#AB47BC;strokeColor=#8E24AA;strokeWidth=2;fontSize=10;fontColor=#FFFFFF;align=center;" parent="1" vertex="1">
+          <mxGeometry x="790" y="1007" width="80" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-dashed" value="数据读取" style="endArrow=classic;html=1;strokeColor=#666666;strokeWidth=1.5;dashed=1;fontSize=10;fontColor=#666666;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="890" y="1020" as="sourcePoint" />
+            <mxPoint x="960" y="1020" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg-solid" value="流程调用" style="endArrow=classic;html=1;strokeColor=#666666;strokeWidth=2;fontSize=10;fontColor=#666666;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="980" y="1020" as="sourcePoint" />
+            <mxPoint x="1050" y="1020" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg-data" value="数据存储" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#A5D6A7;strokeColor=#388E3C;strokeWidth=1;fontSize=10;align=center;" parent="1" vertex="1">
+          <mxGeometry x="1070" y="1007" width="80" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-out" value="输出节点" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF6F00;strokeColor=#E65100;strokeWidth=1;fontSize=10;fontColor=#FFFFFF;align=center;" parent="1" vertex="1">
+          <mxGeometry x="1170" y="1007" width="80" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-feedback" value="结果反馈" style="endArrow=classic;html=1;strokeColor=#F57C00;strokeWidth=1;dashed=1;fontSize=10;fontColor=#F57C00;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1270" y="1020" as="sourcePoint" />
+            <mxPoint x="1360" y="1020" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
