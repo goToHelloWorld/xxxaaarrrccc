@@ -30,15 +30,15 @@ const evalResult = computed(() => {
 const hasScores = computed(() => {
   if (!evalResult.value) return false
   const dims = evalResult.value.dimension_scores || evalResult.value.scores?.sixteen_dimensions || evalResult.value.scores?.seven_dimensions || {}
-  return Object.values(dims).some(v => v && v.score > 0)
+  return Object.values(dims).some(v => v && (v.score > 0 || typeof v === 'number' && v > 0))
 })
 
 function drawChart() {
   if (!hasScores.value) return
-  const dims = evalResult.value.dimension_scores || evalResult.value.scores?.sixteen_dimensions || evalResult.value.scores.seven_dimensions
+  const dims = evalResult.value.dimension_scores || evalResult.value.scores?.sixteen_dimensions || evalResult.value.scores?.seven_dimensions
   const baseline = {}
   const baselineDims = state.phaseSummary?.dimensions || []
-  baselineDims.forEach(d => { baseline[d.key] = d.mean })
+  baselineDims.forEach(d => { if (d.key != null && d.mean != null) baseline[d.key] = d.mean })
 
   nextTick(() => {
     createRadarChart('radarChart', dims, Object.keys(baseline).length ? baseline : null, {

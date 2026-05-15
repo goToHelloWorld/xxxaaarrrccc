@@ -132,16 +132,7 @@ const unevaluatedCount = computed(() => {
 })
 
 function onHashChange() {
-  const hash = window.location.hash.replace('#', '')
-  if (hash === 'phase1-single-dim') {
-    currentPage.value = 'phase1-single-dim'
-    return
-  }
-  if (hash === 'phase1-pipeline') {
-    currentPage.value = 'phase1-pipeline'
-    return
-  }
-  currentPage.value = ''
+  applyHash(window.location.hash.replace('#', ''))
 }
 
 async function handleImport(file) {
@@ -221,22 +212,26 @@ async function handleCompleteTask(task) {
   }
 }
 
-onMounted(async () => {
-  const initHash = window.location.hash.replace('#', '')
-  if (initHash === 'phase1-single-dim') {
+function applyHash(hash) {
+  if (hash === 'phase1-single-dim') {
     currentPage.value = 'phase1-single-dim'
-    window.addEventListener('hashchange', onHashChange)
-    return
+    return true
   }
-  if (initHash === 'phase1-pipeline') {
+  if (hash === 'phase1-pipeline') {
     currentPage.value = 'phase1-pipeline'
-    window.addEventListener('hashchange', onHashChange)
-    return
+    return true
   }
+  currentPage.value = ''
+  return false
+}
+
+onMounted(async () => {
+  window.addEventListener('hashchange', onHashChange)
+  const initHash = window.location.hash.replace('#', '')
+  if (applyHash(initHash)) return
 
   checkHealth()
   await loadImportedDataset()
-  window.addEventListener('hashchange', onHashChange)
 })
 
 onBeforeUnmount(() => {

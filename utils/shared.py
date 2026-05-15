@@ -66,7 +66,7 @@ _tested_model_config: dict = {
     "model_name": GEN_MODEL_NAME,
 }
 _tested_model_client: OpenAICompatibleClient | None = None
-_model_config_lock = threading.Lock()
+_model_config_lock = threading.RLock()
 
 
 def get_tested_model_config() -> dict:

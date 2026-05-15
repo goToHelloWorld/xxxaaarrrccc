@@ -32,7 +32,7 @@
 </template>
 
 <script setup>
-import { inject, computed } from 'vue'
+import { inject, computed, onMounted } from 'vue'
 const { state, checkHealth } = inject('appState')
 const logoPath = '/static/logo.png'
 
@@ -48,5 +48,7 @@ const phaseLabel = computed(() => {
   return state.currentPhase === 'phase1' ? '第一阶段' : state.currentPhase === 'phase2' ? '第二阶段' : '第三阶段'
 })
 
-checkHealth()
+onMounted(() => {
+  if (!state.serviceOnline) checkHealth()
+})
 </script>

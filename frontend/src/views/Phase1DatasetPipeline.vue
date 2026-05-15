@@ -75,7 +75,7 @@
 </template>
 
 <script setup>
-import { reactive, ref, watch, onMounted } from 'vue'
+import { reactive, ref, onMounted } from 'vue'
 import PipelineHero from '../components/phase1-pipeline/PipelineHero.vue'
 import PipelineStepNav from '../components/phase1-pipeline/PipelineStepNav.vue'
 import StepImportData from '../components/phase1-pipeline/StepImportData.vue'
@@ -227,7 +227,7 @@ onMounted(() => {
   margin: 0 auto;
   padding: 24px;
   min-height: 100vh;
-  background: #f6f8fc;
+  background: var(--surface);
 }
 
 .bottom-bar {
@@ -240,8 +240,8 @@ onMounted(() => {
 .spacer { flex: 1; }
 
 .btn-primary {
-  background: #2563eb;
-  color: #fff;
+  background: var(--primary);
+  color: var(--on-primary);
   border: none;
   padding: 10px 28px;
   border-radius: 8px;
@@ -249,17 +249,17 @@ onMounted(() => {
   font-weight: 500;
   cursor: pointer;
 }
-.btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-active); }
 .btn-primary:disabled { opacity: .4; cursor: default; }
 
 .btn-outline {
-  background: #fff;
-  color: #334155;
-  border: 1px solid #e2e8f0;
+  background: var(--canvas);
+  color: var(--body);
+  border: 1px solid var(--hairline);
   padding: 10px 24px;
   border-radius: 8px;
   font-size: 14px;
   cursor: pointer;
 }
-.btn-outline:hover { background: #f8fafc; border-color: #2563eb; color: #2563eb; }
+.btn-outline:hover { background: var(--surface); border-color: var(--primary); color: var(--primary); }
 </style>

@@ -149,7 +149,12 @@ function saveToStorage() {
   } catch { /* ignore */ }
 }
 
-watch(dataset, () => saveToStorage(), { deep: true })
+let _saveTimer = null
+function debouncedSave() {
+  clearTimeout(_saveTimer)
+  _saveTimer = setTimeout(saveToStorage, 300)
+}
+watch(dataset, () => debouncedSave(), { deep: true })
 
 // ── 操作 ──
 async function handleImport() {

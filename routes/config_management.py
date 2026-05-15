@@ -21,7 +21,7 @@ def _success(data=None, message="success"):
 def api_get_model_config():
     cfg = get_tested_model_config()
     key = cfg.get("api_key", "")
-    masked = key[:4] + "***" + key[-4:] if len(key) > 8 else "***"
+    masked = "***" + key[-4:] if len(key) > 4 else "***"
     return _success({
         "apiBaseUrl": cfg["api_base_url"],
         "apiKey": masked,

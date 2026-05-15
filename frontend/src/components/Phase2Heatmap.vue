@@ -8,7 +8,7 @@
           <template v-for="row in heatmapData" :key="row.type">
             <div class="heatmap-cell row-label">{{ row.type }}</div>
             <div v-for="(avg, i) in row.averages" :key="i" class="heatmap-cell"
-                 :style="{ background: avg >= 80 ? 'var(--success-bg)' : avg >= 60 ? 'var(--warning-bg)' : 'var(--danger-bg)', color: avg >= 80 ? 'var(--success)' : avg >= 60 ? 'var(--warning)' : 'var(--danger)', fontWeight: 700 }">
+                 :style="{ background: avg >= 80 ? 'var(--success-soft)' : avg >= 60 ? 'var(--warning-soft)' : 'var(--danger-soft)', color: avg >= 80 ? 'var(--success)' : avg >= 60 ? 'var(--warning)' : 'var(--danger)', fontWeight: 700 }">
               {{ avg.toFixed(1) }}
             </div>
           </template>

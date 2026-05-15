@@ -62,11 +62,6 @@ async def import_raw_data(file: UploadFile = File(...)):
         return error_response(f"文件解析失败: {str(e)}", code=500)
 
     # 检测字段映射
-    if hasattr(raw_samples[0], "__dict__"):
-        first_record = raw_samples[0].__dict__
-    else:
-        first_record = raw_samples[0]
-
     field_report = detect_fields([{"query": s.原始输入, "expected_output": s.原始参考输出}
                                    for s in raw_samples[:1]])
 
@@ -382,7 +377,8 @@ def update_score(pipeline_id: str, sample_id: str, body: dict):
 @router.get("/{pipeline_id}/export")
 def export_dataset(pipeline_id: str, format: str = Query("xlsx")):
     """导出数据集"""
-    ds = _get_pipeline(pipeline_id)
+    with LOCK:
+        ds = _get_pipeline(pipeline_id)
 
     result = {
         "name": ds.name,
@@ -411,7 +407,7 @@ def export_dataset(pipeline_id: str, format: str = Query("xlsx")):
     elif format == "csv":
         csv_io = export_to_csv(ds.generated_samples or [])
         return StreamingResponse(
-            io.StringIO(csv_io.getvalue()),
+            csv_io,
             media_type="text/csv; charset=utf-8-sig",
             headers={"Content-Disposition": f"attachment; filename=phase1_samples_{ds.dataset_id}.csv"},
         )

@@ -15,9 +15,11 @@ export function useEvaluationTask() {
   let _timer = null
   let _targetProgress = 0
   let _progressStep = 0
+  let _clearTimerId = null
 
   function _clearTimer() {
     if (_timer) { clearInterval(_timer); _timer = null }
+    if (_clearTimerId) { clearTimeout(_clearTimerId); _clearTimerId = null }
   }
 
   function startTask(taskName, phaseLabel) {
@@ -83,7 +85,7 @@ export function useEvaluationTask() {
     task.running = false
     task.result = result
     // auto-clear after 3s
-    setTimeout(() => { if (task.status === 'done') resetTask() }, 3000)
+    _clearTimerId = setTimeout(() => { if (task.status === 'done') resetTask() }, 3000)
   }
 
   function pauseTask() {

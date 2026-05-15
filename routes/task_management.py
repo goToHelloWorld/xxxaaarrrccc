@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import uuid
 from datetime import datetime
 from pathlib import Path
@@ -12,6 +13,7 @@ from typing import Any
 from fastapi import APIRouter
 from pydantic import BaseModel
 
+from utils.response import error_response, success_response
 from utils.shared import (
     get_imported_dataset,
     get_tested_model_config,
@@ -21,6 +23,7 @@ from utils.shared import (
 router = APIRouter(prefix="/api/tasks", tags=["tasks"])
 
 TASKS_FILE = Path(__file__).resolve().parent.parent / "data" / "tasks.jsonl"
+_tasks_lock = threading.Lock()
 
 
 def _read_tasks() -> list[dict[str, Any]]:
@@ -40,31 +43,24 @@ def _read_tasks() -> list[dict[str, Any]]:
 
 def _append_task(task: dict[str, Any]) -> None:
     TASKS_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(TASKS_FILE, "a", encoding="utf-8") as f:
-        f.write(json.dumps(task, ensure_ascii=False) + "\n")
+    with _tasks_lock:
+        with open(TASKS_FILE, "a", encoding="utf-8") as f:
+            f.write(json.dumps(task, ensure_ascii=False) + "\n")
 
 
 def _update_task(task_id: str, updates: dict[str, Any]) -> dict | None:
-    tasks = _read_tasks()
-    for t in tasks:
-        if t.get("id") == task_id:
-            t.update(updates)
-            break
-    else:
-        return None
-    # 重写文件
-    with open(TASKS_FILE, "w", encoding="utf-8") as f:
+    with _tasks_lock:
+        tasks = _read_tasks()
         for t in tasks:
-            f.write(json.dumps(t, ensure_ascii=False) + "\n")
+            if t.get("id") == task_id:
+                t.update(updates)
+                break
+        else:
+            return None
+        with open(TASKS_FILE, "w", encoding="utf-8") as f:
+            for t in tasks:
+                f.write(json.dumps(t, ensure_ascii=False) + "\n")
     return next((t for t in tasks if t.get("id") == task_id), None)
-
-
-def success_response(data: Any = None) -> dict:
-    return {"code": 200, "message": "success", "data": data}
-
-
-def error_response(message: str, code: int = 400) -> dict:
-    return {"code": code, "message": message, "data": None}
 
 
 @router.get("")

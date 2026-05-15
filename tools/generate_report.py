@@ -558,31 +558,12 @@ def _add_suggestions(doc: Document, summary: Dict):
 
 
 def _load_phase_summary_raw(phase: int) -> Dict:
-    """从本地JSONL加载原始数据，计算汇总统计（供离线/独立模式使用）"""
-    dataset_map = {
-        1: os.path.join(BASE_DIR, "data", "jsonl", "job_match_base.jsonl"),
-        2: os.path.join(BASE_DIR, "data", "jsonl", "job_match_adversarial.jsonl"),
-        3: None,  # 阶段三合并数据
-    }
-
-    if phase == 3:
-        # 合并Phase1 + Phase2
-        file1 = dataset_map[1]
-        file2 = dataset_map[2]
-        if os.path.exists(file1) and os.path.exists(file2):
-            samples = read_jsonl(file1) + read_jsonl(file2)
-        elif os.path.exists(file1):
-            samples = read_jsonl(file1)
-        elif os.path.exists(file2):
-            samples = read_jsonl(file2)
-        else:
-            samples = []
+    """从本地JSONL加载评测结果，计算汇总统计（供离线/独立模式使用）"""
+    eval_results_path = os.path.join(BASE_DIR, "data", "jsonl", "job_match_eval_results.jsonl")
+    if os.path.exists(eval_results_path):
+        samples = read_jsonl(eval_results_path)
     else:
-        filepath = dataset_map.get(phase)
-        if filepath and os.path.exists(filepath):
-            samples = read_jsonl(filepath)
-        else:
-            samples = []
+        samples = []
 
     total = len(samples)
 

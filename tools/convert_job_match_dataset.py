@@ -4,10 +4,12 @@ import argparse
 import csv
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
-from jsonl_utils import write_jsonl
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools.jsonl_utils import write_jsonl
 
 
 BASE_DIR = Path(__file__).resolve().parents[1]

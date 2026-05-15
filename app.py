@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+import logging
+import os
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -23,14 +25,26 @@ from fastapi.staticfiles import StaticFiles
 
 from utils.shared import evaluator
 
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+logger = logging.getLogger("app")
+
 # ── 应用初始化 ──
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
+
+# 创建运行时必需的目录
+for _dir in ["data/jsonl", "data/eval_results", "data/config/uploaded_datasets"]:
+    (BASE_DIR / _dir).mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(title="人岗匹配模型评测系统", version="2.0.0")
 
 # 静态文件
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+# 启动时检查 .env 配置
+_api_key = os.getenv("EVAL_API_KEY", "")
+if not _api_key:
+    logger.warning("EVAL_API_KEY 未配置，模型调用功能不可用。请在 .env 文件中设置 API Key。")
 
 # ── 注册路由模块 ──
 from routes.samples import router as samples_router

@@ -9,7 +9,7 @@ import httpx
 
 try:
     from dotenv import load_dotenv
-except Exception:  # pragma: no cover
+except ImportError:
     load_dotenv = None
 
 if load_dotenv is not None:
@@ -34,6 +34,7 @@ class OpenAICompatibleClient:
     ) -> None:
         self.api_base_url = api_base_url.rstrip("/")
         self.api_key = api_key.strip()
+        self._client = httpx.Client(timeout=httpx.Timeout(120.0, connect=20.0))
 
     @property
     def headers(self) -> dict[str, str]:
@@ -64,14 +65,13 @@ class OpenAICompatibleClient:
             "chat_template_kwargs": {"enable_thinking": False},
         }
         try:
-            with httpx.Client(timeout=httpx.Timeout(120.0, connect=20.0)) as client:
-                response = client.post(
-                    f"{self.api_base_url}/chat/completions",
-                    headers=self.headers,
-                    json=payload,
-                )
-                response.raise_for_status()
-                data = response.json()
+            response = self._client.post(
+                f"{self.api_base_url}/chat/completions",
+                headers=self.headers,
+                json=payload,
+            )
+            response.raise_for_status()
+            data = response.json()
         except httpx.HTTPStatusError as exc:
             body = exc.response.text[:500]
             raise EvaluationError(
@@ -251,9 +251,8 @@ JSON 字段结构：
 def parse_json_object(raw_text: str) -> dict[str, Any]:
     cleaned = raw_text.strip()
     cleaned = re.sub(r"<think>.*?</think>", "", cleaned, flags=re.DOTALL).strip()
-    cleaned = cleaned.replace("```json", "```").replace("```JSON", "```")
-    if cleaned.startswith("```"):
-        cleaned = cleaned.strip("`").strip()
+    cleaned = re.sub(r'^\s*```(?:json|JSON)?\s*', '', cleaned)
+    cleaned = re.sub(r'\s*```\s*$', '', cleaned)
     try:
         return json.loads(cleaned)
     except json.JSONDecodeError:

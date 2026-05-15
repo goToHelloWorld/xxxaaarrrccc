@@ -9,13 +9,14 @@ import statistics as _stats
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 from fastapi import APIRouter, File, Query, UploadFile
 from fastapi.responses import StreamingResponse
 
 from config import (
     DEFAULT_QUOTAS,
+    DIM16_DESCRIPTIONS,
     DIM16_KEYS,
     DIM16_LABELS,
     DIM_KEYS_7,
@@ -105,7 +106,9 @@ def api_evaluate_batch(payload: dict):
             try:
                 s["model_output"] = evaluator.generate_model_output(s)
             except Exception:
-                s["model_output"] = "[自动生成失败]"
+                results.append({"error": "生成失败", "sample_id": s.get("id", "")})
+                failed += 1
+                continue
         try:
             results.append(evaluator.evaluate(s))
         except Exception as e:
@@ -164,8 +167,14 @@ def api_phase_summary(phase: int):
     dim_stats = aggregate_dims_from_results(all_results, SEVEN_DIM_KEYS, SEVEN_DIM_LABELS)
 
     for r in all_results:
-        raw = _extract_raw_scores(r)
-        overall_scores.append(raw["match_accuracy"])
+        scores = r.get("scores", r.get("result", r))
+        overall = scores.get("overall_score", 0)
+        if isinstance(overall, dict):
+            overall = overall.get("overall_score", overall.get("score", 0))
+        try:
+            overall_scores.append(float(overall))
+        except (TypeError, ValueError):
+            overall_scores.append(0.0)
 
         scores = r.get("scores", r.get("result", r))
         conclusion = scores.get("conclusion", "")
@@ -254,7 +263,7 @@ def api_sample_dimension_matrix():
 
     return success_response(
         data={
-            "dimensions": [{"key": dk, "name": dl, "description": DIM_THRESHOLDS.get(dk, "")}
+            "dimensions": [{"key": dk, "name": dl, "description": DIM16_DESCRIPTIONS.get(dk, "")}
                            for dk, dl in zip(all_dim_keys, dim_labels)],
             "sampleTypes": rows,
         }
@@ -344,6 +353,8 @@ def api_dataset_generate(payload: dict):
                 continue
             pick(s)
 
+    shortfall = max(0, target_count - len(selected))
+
     now = datetime.now()
     dataset_id = f"DATASET-{now.strftime('%Y%m%d')}-{random.randint(1, 999):03d}"
     eval_index = 0
@@ -398,6 +409,8 @@ def api_dataset_generate(payload: dict):
         "highRiskCount": sum(1 for s in output_samples if s["is_high_risk"]),
         "isValid": len(output_samples) >= 100,
         "validationMessages": [],
+        "shortfall": shortfall,
+        "targetCount": target_count,
         "samples": output_samples,
     }
 
@@ -513,29 +526,28 @@ def _parse_phase1_excel(filepath: str | Path) -> list[dict]:
         raise RuntimeError("缺少 openpyxl 依赖，请执行: pip install openpyxl")
 
     wb = openpyxl.load_workbook(str(filepath))
-    if "一期数据集" not in wb.sheetnames:
+    try:
+        if "一期数据集" not in wb.sheetnames:
+            raise RuntimeError("Excel 中未找到「一期数据集」工作表")
+
+        ws = wb["一期数据集"]
+        headers = [str(c.value) if c.value is not None else "" for c in next(ws.iter_rows(min_row=1, max_row=1))]
+
+        samples: list[dict] = []
+        for row in ws.iter_rows(min_row=2, values_only=True):
+            sample: dict[str, str] = {}
+            for i, v in enumerate(row):
+                key = headers[i] if i < len(headers) else f"col_{i}"
+                sample[key] = str(v).strip() if v is not None else ""
+            sample.setdefault("被测模型输出", "")
+            sample.setdefault("评分结果", "")
+            sample.setdefault("得分", "")
+            sample.setdefault("问题说明", "")
+            sample.setdefault("是否需要人工复核", "")
+            sample.setdefault("测评阶段", "第一期")
+            samples.append(sample)
+    finally:
         wb.close()
-        raise RuntimeError("Excel 中未找到「一期数据集」工作表")
-
-    ws = wb["一期数据集"]
-    headers = [str(c.value) if c.value is not None else "" for c in next(ws.iter_rows(min_row=1, max_row=1))]
-
-    samples: list[dict] = []
-    for row in ws.iter_rows(min_row=2, values_only=True):
-        sample: dict[str, str] = {}
-        for i, v in enumerate(row):
-            key = headers[i] if i < len(headers) else f"col_{i}"
-            sample[key] = str(v).strip() if v is not None else ""
-        # 补充可编辑字段（初始为空）
-        sample.setdefault("被测模型输出", "")
-        sample.setdefault("评分结果", "")
-        sample.setdefault("得分", "")
-        sample.setdefault("问题说明", "")
-        sample.setdefault("是否需要人工复核", "")
-        sample.setdefault("测评阶段", "第一期")
-        samples.append(sample)
-
-    wb.close()
     return samples
 
 
@@ -549,7 +561,12 @@ def api_phase1_single_dim_import(payload: dict):
     """
     file_path_str = payload.get("filePath", "")
     dataset_name = payload.get("name", "第一期单维度控制变量测评集")
-    src_path = Path(file_path_str) if file_path_str else EXCEL_PATH
+    if file_path_str:
+        src_path = (BASE_DIR / file_path_str).resolve()
+        if not src_path.is_relative_to(BASE_DIR):
+            return error_response(message="文件路径不允许超出项目目录", code=403)
+    else:
+        src_path = EXCEL_PATH
 
     if not src_path.exists():
         return error_response(message=f"文件不存在: {src_path}", code=404)
@@ -839,46 +856,45 @@ async def api_main_dataset_import(file: UploadFile = File(...)):
 
     contents = await file.read()
     wb = openpyxl.load_workbook(io.BytesIO(contents), data_only=True)
+    try:
+        # 自动查找测评数据 sheet
+        sheet_name = None
+        for sn in wb.sheetnames:
+            if "测评" in str(sn):
+                sheet_name = sn
+                break
+        if not sheet_name:
+            sheet_name = wb.sheetnames[0]
 
-    # 自动查找测评数据 sheet
-    sheet_name = None
-    for sn in wb.sheetnames:
-        if "测评" in str(sn):
-            sheet_name = sn
-            break
-    if not sheet_name:
-        sheet_name = wb.sheetnames[0]
+        ws = wb[sheet_name]
+        headers = []
+        for col in range(1, ws.max_column + 1):
+            h = ws.cell(1, col).value
+            headers.append(str(h).strip() if h else f"col{col}")
 
-    ws = wb[sheet_name]
-    headers = []
-    for col in range(1, ws.max_column + 1):
-        h = ws.cell(1, col).value
-        headers.append(str(h).strip() if h else f"col{col}")
+        # 读取所有数据行
+        samples = []
+        dims = set()
+        for row_idx in range(2, ws.max_row + 1):
+            row = {}
+            for ci, h in enumerate(headers, 1):
+                val = ws.cell(row_idx, ci).value
+                row[h] = str(val).strip() if val is not None else ""
+            if not any(v for v in row.values()):
+                continue
+            row.setdefault("被测模型输出", "")
+            row.setdefault("评分结果", "")
+            row.setdefault("得分", "")
+            row.setdefault("问题说明", "")
+            row.setdefault("是否需要人工复核", "")
+            row.setdefault("测评阶段", "第一期")
 
-    # 读取所有数据行
-    samples = []
-    dims = set()
-    for row_idx in range(2, ws.max_row + 1):
-        row = {}
-        for ci, h in enumerate(headers, 1):
-            val = ws.cell(row_idx, ci).value
-            row[h] = str(val).strip() if val is not None else ""
-        if not any(v for v in row.values()):
-            continue
-        # 确保必要字段存在默认值
-        row.setdefault("被测模型输出", "")
-        row.setdefault("评分结果", "")
-        row.setdefault("得分", "")
-        row.setdefault("问题说明", "")
-        row.setdefault("是否需要人工复核", "")
-        row.setdefault("测评阶段", "第一期")
-
-        dim_no = row.get("维度编号", "")
-        if dim_no:
-            dims.add(dim_no)
-        samples.append(row)
-
-    wb.close()
+            dim_no = row.get("维度编号", "")
+            if dim_no:
+                dims.add(dim_no)
+            samples.append(row)
+    finally:
+        wb.close()
 
     dataset = {
         "datasetId": f"import-{datetime.now().strftime('%Y%m%d%H%M%S')}",

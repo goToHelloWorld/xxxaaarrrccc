@@ -60,8 +60,6 @@ data/模型输出/
 *.tmp
 .cache/
 *.bak
-*D*LLM_demoroutes__init__.py
-*D*LLM_demoutils__init__.py
 
 # Large binary files
 *.docx

@@ -9,6 +9,12 @@ export function useCharts() {
     if (chart) instances.push(chart);
   }
 
+  function untrack(chart) {
+    if (!chart) return;
+    const idx = instances.indexOf(chart);
+    if (idx >= 0) instances.splice(idx, 1);
+  }
+
   function destroyAll() {
     for (const c of instances) {
       try { c.destroy(); } catch (e) { /* ignore */ }

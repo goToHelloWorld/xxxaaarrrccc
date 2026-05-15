@@ -89,7 +89,7 @@ const conclusionCls = computed(() => {
 })
 
 const reviewRequired = computed(() => {
-  return evalResult.value?.scores?.overall?.review_required !== false
+  return evalResult.value?.scores?.overall?.review_required === true
 })
 
 const problemTypes = computed(() => {

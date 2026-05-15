@@ -32,7 +32,7 @@
 <script setup>
 import { inject, computed } from 'vue'
 
-const { state, runBatchEval, pauseBatch, resumeBatch } = inject('appState')
+const { state, runBatchEvalNext, pauseBatch, resumeBatch } = inject('appState')
 
 const progress = computed(() => {
   const bs = state.batchState
@@ -50,6 +50,6 @@ const recentResults = computed(() => {
 })
 
 function startBatch() {
-  runBatchEval(state.samples.total || 100)
+  runBatchEvalNext(state.samples.total || 100)
 }
 </script>
